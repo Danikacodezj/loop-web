@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LOOP | Missions</title>
 <link rel="icon" type="image/png" href="Favicon.png">
 
@@ -690,6 +691,92 @@ transform:translateY(0);
 
 }
 
+
+}
+  /* RESPONSIVE DESIGN FOR ALL DEVICES */
+
+* {
+  box-sizing: border-box;
+}
+
+img, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 100%;
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 26px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  /* Makes grids turn into one column */
+  .grid,
+  .mission-grid,
+  .card-grid,
+  .planet-grid {
+    grid-template-columns: 1fr !important;
+    width: 100%;
+    gap: 20px;
+  }
+
+  /* Makes cards fit phones */
+  .card,
+  .mission-card,
+  .box,
+  .simulation-card {
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+  }
+
+  /* Buttons resize */
+  button,
+  .btn {
+    max-width: 100%;
+    font-size: 14px;
+  }
+
+  /* Popup windows */
+  .popup {
+    width: 85%;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+}
+
+
+/* TABLET SIZE */
+@media (min-width: 701px) and (max-width: 1100px) {
+
+  .container {
+    padding: 25px;
+  }
+
+  .grid,
+  .mission-grid,
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
 }
 </style>
