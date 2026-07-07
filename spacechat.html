@@ -3,6 +3,7 @@
 
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPACECHAT | LOOP</title>
 <link rel="icon" type="image/png" href="Favicon.png">
 
@@ -391,7 +392,87 @@ button:hover {
   color:#000;
 
 }
+/* SPACECHAT MOBILE RESPONSIVE */
 
+* {
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-size: 26px;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  /* Main chat container */
+  .chat-container,
+  .chat-box,
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+
+  /* Messages/posts */
+  .message,
+  .post,
+  .chat-card,
+  .comment-box {
+    width: 100%;
+    max-width: 100%;
+    margin: 10px auto;
+    padding: 15px;
+    word-wrap: break-word;
+  }
+
+
+  /* Text input */
+  input,
+  textarea {
+    width: 100%;
+    font-size: 16px;
+    padding: 12px;
+  }
+
+
+  /* Buttons */
+  button,
+  .btn {
+    width: 100%;
+    max-width: 350px;
+    margin: 8px auto;
+    display: block;
+    font-size: 15px;
+  }
+
+
+  /* Categories/tags */
+  .category,
+  .tag {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+
+  /* Popup boxes */
+  .popup {
+    width: 85%;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+}
 </style>
 
 </head>
