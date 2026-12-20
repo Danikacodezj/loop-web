@@ -7,6 +7,56 @@
 <link rel="icon" type="image/png" href="Favicon.png">
 
 <style>
+  /* SPACE DATABASE SEARCH */
+
+.search-container {
+    max-width: 600px;
+    margin: 20px auto 40px auto;
+    position: relative;
+    z-index: 5;
+}
+
+#spaceSearch {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 20px;
+    border-radius: 30px;
+    border: 1px solid #4de1ff;
+    background: rgba(5, 10, 25, 0.9);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0 0 15px rgba(77,225,255,0.2);
+}
+
+#spaceSearch:focus {
+    box-shadow: 0 0 20px rgba(77,225,255,0.5);
+}
+
+#searchResults {
+    position: absolute;
+    width: 100%;
+    background: rgba(5,10,25,0.98);
+    border: 1px solid #4de1ff;
+    border-radius: 15px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.search-result {
+    padding: 14px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(77,225,255,0.15);
+}
+
+.search-result:hover {
+    background: rgba(77,225,255,0.15);
+}
+
+.no-results {
+    padding: 15px;
+    color: #9baabd;
+}
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -246,6 +296,15 @@ h1 {
 <div class="overlay"></div>
 
 <h1>LOOP Exploration Database</h1>
+  <div class="search-container">
+    <input
+        type="text"
+        id="spaceSearch"
+        placeholder="Search planets, moons, and other worlds..."
+        oninput="searchSpace()"
+    >
+    <div id="searchResults"></div>
+</div>
   <a href="index.html" class="back-btn">← Back</a>
 
 <div class="container">
@@ -306,6 +365,14 @@ h1 {
 
 <h2 id="popupTitle"></h2>
 
+<img id="popupImage" style="
+    width:100%;
+    max-height:300px;
+    object-fit:contain;
+    border-radius:12px;
+    margin:15px 0;
+">
+
 <p id="popupText"></p>
 
 </div>
@@ -314,44 +381,52 @@ h1 {
   const planetInfo = {
 
 europa:{
-title:"Europa",
+  title:"Europa",
+  image:"europa.png",
 text:"Europa is one of Jupiter's 95 known moons, and scientists are investigating beneath its icy surface to discover possible conditions for life. Under Europa's thick layer of ice, scientists believe there is a vast, salty ocean that holds more water than all of Earth's oceans combined. With Jupiter's strong gravitational pull, temperatures may heat up to a point where the building blocks of life could be suited here."
 },
 
 moon:{
-title:"Moon",
+  title:"Moon",
+  image:"IMG_0240.jpeg",
 text:"he Moon is Earth's only natural satellite, with a surface covered in craters, mountains, and dusty plains. It has almost no atmosphere, and its gravity is much weaker than Earth's. One of its most famous missions was Apollo 11, when humans first landed on the Moon in 1969."
 },
 
     
 mars:{
-title:"Mars",
+  title:"Mars",
+  image:"mars.jpeg",
 text:"While Mars may seem solely like a dry and cold desert, it is the planet most similar to Earth in our solar system. Scientists have evidence of rivers and lakes flowing on the surface of Mars in the past. Missions like NASA's Perseverance rover are trying to figure out if life existed on Mars in the past, and if it could exist there in the future."
 },
 
 saturn:{
-title:"Saturn",
+  title:"Saturn",
+  image:"IMG_0233.jpeg",
 text:"Saturn is the sixth planet from the Sun and is famous for its beautiful rings made of ice, rock, and dust. It is a gas giant, mostly made of hydrogen and helium. Saturn is also known for its many moons and extremely cold atmosphere."
 },
 
 neptune:{
-title:"Neptune",
+  title:"Neptune",
+  image:"IMG_0236.jpeg",
 text:"Neptune is an ice giant with a thick atmosphere. It is the farthest planet from the Sun and is known for its deep blue color, freezing temperatures, and incredibly strong winds. A fun fact is that Neptune has winds that can reach over 1,200 miles per hour!"
 },
 
 mercury:{
-title:"Mercury",
-text:"Mercury is the smallest planet in our solar system and the closest to the Sun. Its rocky surface is covered in craters, cliffs, and ancient impact marks. Mercury experiences extreme temperatures, reaching 430°C during the day and dropping to -180°C at night. It takes only 88 Earth days to complete one orbit around the Sun, making it the fastest planet in our solar system."
+    title:"Mercury",
+    image:"IMG_0246.jpeg",
+    text:"Mercury is the smallest planet in our solar system and the closest to the Sun. Its rocky surface is covered in craters, cliffs, and ancient impact marks. Mercury experiences extreme temperatures, reaching 430°C during the day and dropping to -180°C at night. It takes only 88 Earth days to complete one orbit around the Sun, making it the fastest planet in our solar system."
 },
     
 titan:{
-title:"Titan",
+  title:"Titan",
+  image:"titan.jpeg",
 text:"Titan is Saturn's largest moon and the only moon known to have a thick atmosphere. Its atmosphere consists mostly of nitrogen, with methane as well. This atmosphere creates an orange haze around Titan's surface. Titan has lakes, oceans, and seas beneath this haze, but they are filled with liquid methane and ethane. Scientists believe that beneath Titan's icy crust there may be an ocean containing water, which contributes to the search for an environment that could support life. NASA's upcoming Dragonfly mission will explore this world up close and reveal secrets this moon may be holding."
 },
 
 
 trappist:{
-title:"TRAPPIST-1e",
+  title:"TRAPPIST-1e",
+  image:"TRAPPIST-1e.jpeg",
 text:"TRAPPIST-1e is part of the TRAPPIST-1 system, which contains seven Earth-sized worlds orbiting a red dwarf star around 40 light years away from Earth. This exoplanet is one of our most promising worlds to search for life because it is located in its star's habitable zone, where temperatures may allow water to exist on its surface. While scientists do not know its exact conditions yet, it is believed to be rocky and could possibly support an atmosphere."
 }
 
@@ -359,16 +434,72 @@ text:"TRAPPIST-1e is part of the TRAPPIST-1 system, which contains seven Earth-s
 
 function openPopup(planet){
 
-document.getElementById("popup").style.display="block";
+    document.getElementById("popup").style.display="block";
 
-document.getElementById("popupTitle").innerHTML =
-planetInfo[planet].title;
+    document.getElementById("popupTitle").innerHTML =
+        planetInfo[planet].title;
 
-document.getElementById("popupText").innerHTML =
-planetInfo[planet].text;
+    document.getElementById("popupText").innerHTML =
+        planetInfo[planet].text;
+
+    document.getElementById("popupImage").src =
+        planetInfo[planet].image;
 
 }
+function searchSpace() {
 
+    const search = document
+        .getElementById("spaceSearch")
+        .value.toLowerCase().trim();
+
+    const results = document.getElementById("searchResults");
+
+    results.innerHTML = "";
+
+    if (search === "") {
+        return;
+    }
+
+    const matches = Object.keys(planetInfo).filter(key => {
+
+        return planetInfo[key].title
+            .toLowerCase()
+            .includes(search);
+
+    });
+
+    if (matches.length === 0) {
+
+        results.innerHTML =
+            '<div class="no-results">No objects found in the database.</div>';
+
+        return;
+    }
+
+    matches.forEach(key => {
+
+        const item = document.createElement("div");
+
+        item.className = "search-result";
+
+        item.textContent = planetInfo[key].title;
+
+        item.onclick = function() {
+
+            openPopup(key);
+
+            results.innerHTML = "";
+
+            document.getElementById("spaceSearch").value =
+                planetInfo[key].title;
+
+        };
+
+        results.appendChild(item);
+
+    });
+
+}
 
 function closePopup(){
 
